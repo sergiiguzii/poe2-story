@@ -24,6 +24,7 @@ a{color:inherit;text-underline-offset:.2em}
 .top h1{font-size:clamp(2.9rem,10vw,6rem);line-height:.95;letter-spacing:-.02em}
 .top p{max-width:34rem;margin:1.2rem 0 0;color:var(--foam)}
 
+.chapter+.chapter{margin-top:5.5rem}
 .chapter h2{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.1}
 .chapter>.lead{margin:.3rem 0 0;max-width:36rem}
 .spoiler{margin:.35rem 0 0;color:var(--foam);font-size:1.08rem;max-width:36rem}
