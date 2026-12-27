@@ -65,15 +65,26 @@
     toggle.type = 'button'; dl.href = c.audio; dl.download = ''; links.append(toggle, dl);
     const text = $('div', 'text'); text.id = 'text-' + c.id; text.hidden = true; toggle.setAttribute('aria-controls', text.id);
 
-    const spans = [];
+    const spans = [], notes = (c.notes || []).map(n => ({ ...n, re: new RegExp(n.match, 'i') }));
+    if (notes.length) text.append($('p', 'hint ui', 'Слова з підкресленням пояснено: натисни на слово.'));
+    // Splits a sentence around the first unexplained term of the scene; the note opens under the line.
+    const fill = (e, tx, row, seen) => {
+      let hit; for (const n of notes) { if (seen.has(n)) continue; const m = n.re.exec(tx); if (m && (!hit || m.index < hit.m.index)) hit = { n, m }; }
+      if (!hit) { e.append(tx); return; }
+      const { n, m } = hit, w = $('button', 'term', m[0]), box = $('p', 'note ui'); seen.add(n);
+      w.type = 'button'; box.hidden = true; box.append($('b', '', n.word + ': '), n.text); w.setAttribute('aria-expanded', 'false');
+      w.onclick = ev => { ev.stopPropagation(); box.hidden = !box.hidden; w.setAttribute('aria-expanded', String(!box.hidden)); };
+      e.append(tx.slice(0, m.index), w); row.notes.push(box); fill(e, tx.slice(m.index + m[0].length), row, seen);
+    };
     for (const s of c.scenes) {
+      const seen = new Set();
       const sc = $('section', 'scene'), h = $('h3'), b = $('button', '', s.title); b.type = 'button';
       b.append($('span', '', fmt(s.t))); b.setAttribute('aria-label', `Слухати сцену «${s.title}» з ${fmt(s.t)}`);
       b.onclick = () => go(s.t, true); h.append(b); sc.append(h);
       for (const l of s.lines) {
-        const row = $('div', 'line' + (l.who === 'n' ? '' : ' voice')); if (l.who !== 'n') row.append($('b', '', l.who));
-        const p = $('p'); l.s.forEach(([t, tx], i) => { if (i) p.append(' '); const e = $('span', 's', tx); e.dataset.t = t; spans.push({ t, e }); p.append(e); });
-        row.append(p); sc.append(row);
+        const row = $('div', 'line' + (l.who === 'n' ? '' : ' voice')); if (l.who !== 'n') row.append($('b', '', l.who)); row.notes = [];
+        const p = $('p'); l.s.forEach(([t, tx], i) => { if (i) p.append(' '); const e = $('span', 's'); fill(e, tx, row, seen); e.dataset.t = t; spans.push({ t, e }); p.append(e); });
+        row.append(p, ...row.notes); sc.append(row);
       }
       text.append(sc);
     }

@@ -71,6 +71,13 @@ a{color:inherit;text-underline-offset:.2em}
 .s.on{color:#fff;background:#6d2f42;box-shadow:.18em 0 #6d2f42,-.18em 0 #6d2f42}
 .back{position:fixed;right:1rem;bottom:1rem;z-index:3;background:var(--bone);color:var(--deep);font-weight:700;padding:.7rem 1.1rem;border-radius:2rem;min-height:44px}
 
+.hint{margin:0;color:var(--foam);font-size:1.05rem}
+.term{font:inherit;text-decoration:underline dotted 2px var(--blight);text-underline-offset:.22em}
+.term:hover,.term[aria-expanded=true]{text-decoration-style:solid}
+.s.on .term{text-decoration-color:var(--bone)}
+.line .note,.line.voice .note{font-style:normal;font-size:1.08rem;line-height:1.45;margin:.45rem 0 .3rem;padding:.55rem .9rem;background:var(--deep);border-radius:6px;color:var(--foam)}
+.line .note b{font:inherit;font-weight:700;color:var(--bone)}
+
 footer{padding:3rem 0 4rem;color:var(--foam)}
 footer p{margin:0;max-width:38rem}
 footer .small{margin-top:.8rem;font:400 1rem/1.5 "Alegreya Sans",sans-serif}
